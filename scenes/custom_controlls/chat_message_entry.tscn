@@ -148,7 +148,7 @@ theme_override_constants/margin_right = 8
 [node name="timestamp_label" type="Label" parent="inner_message_margin/inner_message_v_box/timestamp_margin" unique_id=1819042245]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0.6156863, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 16
 text = "00-00-0000T00:00"
 
 [node name="username_float" type="Control" parent="." unique_id=1092592172]

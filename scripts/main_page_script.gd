@@ -28,7 +28,8 @@ func _ready() -> void:
 		if top_margin.y < 1:
 			top_margin.y = 25
 		
-		var top_bar_height := top_margin.y * 1.15
+		var top_bar_scale := 1.0 if AppSessionState.os_is_IOS() else 1.15
+		var top_bar_height := top_margin.y * top_bar_scale
 		top_bar.custom_minimum_size.y = top_bar_height
 		popup_margin.add_theme_constant_override("margin_top", int(top_bar_height))
 	else:

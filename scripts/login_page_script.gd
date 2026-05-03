@@ -11,6 +11,7 @@ extends Control
 @onready var login_button: Button = $aspect_ration_container/login_margin/login_panel/login_button
 @onready var login_margin: MarginContainer = $aspect_ration_container/login_margin
 @onready var popup_margin: MarginContainer = $popup_margin
+@onready var language_margin: PanelContainer = $language_panel
 @onready var language_selector: OptionButton = $language_panel/language_panel_margin/language_options/language_selector
 @onready var spinner: Control = $aspect_ration_container/login_margin/login_panel/spinner
 
@@ -105,6 +106,7 @@ func setup_ui() -> void:
 	var safe_area := DisplayServer.get_display_safe_area()
 	var margin := DisplayManager.base_to_viewport_point_converter(safe_area.position)
 	popup_margin.add_theme_constant_override("margin_top", int(margin.y))
+	language_margin.position.y += margin.y
 	language_selector.select(AppSessionState.get_language())
 
 func on_saved_users_list_item_clicked(index: int, _at_position: Vector2, _mouse_button_index: int) -> void:

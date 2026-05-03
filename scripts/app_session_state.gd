@@ -13,6 +13,7 @@ var _can_publish_posts: bool = false
 var _cyber_defence_level: int = 1
 var _language := GlobalTypes.LANGUAGE.ENGLISH
 var _is_mobile := false
+var _is_ios := false
 var _server_game_state : GlobalTypes.ServerGameState
 
 func _ready() -> void:
@@ -23,9 +24,15 @@ func _ready() -> void:
 	set_language(_language)
 	if OS.get_name() in ["Android", "iOS", "Web"]:
 		_is_mobile = true
+		
+		if OS.get_name() == "IOS":
+			_is_ios = true
 
 func os_is_mobile() -> bool:
 	return _is_mobile
+
+func os_is_IOS() -> bool:
+	return _is_ios
 
 func get_server_token() -> String:
 	return _token
