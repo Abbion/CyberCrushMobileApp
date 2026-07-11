@@ -29,7 +29,8 @@ const TIME_TO_REFRESH_TIMESTAMP := 90.0 # In seconds
 
 func _ready() -> void:
 	var text_size := HelperFunctions.measure_text(message_text)
-	var chat_box_size = clamp(text_size.x, min_chat_box_size, max_chat_box_size)
+	var username_size := HelperFunctions.measure_text(sender_username, 24)
+	var chat_box_size = clamp(max(text_size.x, username_size.x), min_chat_box_size, max_chat_box_size)
 	custom_minimum_size.x = chat_box_size
 	
 	message_label.text = message_text

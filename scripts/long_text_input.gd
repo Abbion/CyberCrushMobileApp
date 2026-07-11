@@ -105,10 +105,6 @@ func is_text_over_character_limit() -> bool:
 	return text.length() > max_character_limit
 	
 func get_cleaned_text() -> String:
-	var text_length := text.length()
-	if text_length > max_character_limit:
-		return ""
-	
 	var cleaned_text := text
 	cleaned_text = cleaned_text.strip_edges()
 	var regex := RegEx.new()
