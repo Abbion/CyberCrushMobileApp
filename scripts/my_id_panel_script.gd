@@ -15,6 +15,9 @@ extends Control
 @onready var popup_log_scroll: ScrollContainer = $overlay/overlay_center/popup_log_container/popup_log_margin/popup_data/log_scroll_container
 @onready var popup_log: VBoxContainer = $overlay/overlay_center/popup_log_container/popup_log_margin/popup_data/log_scroll_container/log_stack
 
+#TODO Clean this. This is a quick fix for 1.0.9
+const sorted_parameters: Array = ["imie", "nazwisko", "wiek", "rasa", "przynależność", "ubezpieczenie", "cdp", "poziom walki", "implanty bojowe", "implanty techniczne"]
+
 func _ready() -> void:
 	spinner_container.show()
 	data_container.hide()
@@ -30,12 +33,38 @@ func build_data_entires(user_data: GlobalTypes.UserData) -> void:
 	username_label.text = user_data.username
 	user_code_label.text = str(user_data.personal_number)
 	
-	var cyber_defence_attribute_instance = user_attribute_entry.instantiate()
-	cyber_defence_attribute_instance.key = "cyber defence pack"
-	cyber_defence_attribute_instance.value = GlobalConstants.CYBER_DEFENCE_PACK_NAME[user_data.cyber_defence_level]
-	attributes.add_child(cyber_defence_attribute_instance)
+	var extra_data: Dictionary = user_data.extra_data
 	
-	for key in user_data.extra_data:
+	#TODO Clean this. This is a quick fix for 1.0.9
+	for parameter in sorted_parameters:
+		if parameter == "cdp":
+			var cyber_defence_attribute_instance = user_attribute_entry.instantiate()
+			cyber_defence_attribute_instance.key = "cyber defence pack"
+			cyber_defence_attribute_instance.value = GlobalConstants.CYBER_DEFENCE_PACK_NAME[user_data.cyber_defence_level]
+			attributes.add_child(cyber_defence_attribute_instance)
+			continue
+		
+		if extra_data.has(parameter):
+			var user_attribute_instance = user_attribute_entry.instantiate()
+			user_attribute_instance.key = parameter
+		
+			var attribute_value = extra_data[parameter]
+		
+			if typeof(attribute_value) == TYPE_FLOAT:
+				var value_as_int = int(attribute_value)
+				var can_be_int = attribute_value - value_as_int == 0
+			
+				if can_be_int:
+					user_attribute_instance.value = str(value_as_int)
+				else:
+					user_attribute_instance.value = str(attribute_value)
+			else:
+				user_attribute_instance.value = str(attribute_value)
+		
+			attributes.add_child(user_attribute_instance)
+			extra_data.erase(parameter)
+	
+	for key in extra_data:
 		var user_attribute_instance = user_attribute_entry.instantiate()
 		user_attribute_instance.key = key
 		#TODO check the type of extra_data[key] and convert float, int, bool into str
