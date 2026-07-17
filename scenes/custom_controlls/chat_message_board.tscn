@@ -171,6 +171,7 @@ size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_ahqx6")
 theme_override_styles/focus = SubResource("StyleBoxFlat_yxt3j")
 placeholder_text = "WRITE_YOUR_MESSAGE"
+context_menu_enabled = true
 character_limit_type = 1
 max_visible_lines = 5
 max_character_limit = 512
