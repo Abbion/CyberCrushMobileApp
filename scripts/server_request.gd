@@ -13,13 +13,13 @@ enum GroupChatUpdateAction {
 	REMOVE_MEMBER
 }
 
-const use_ssl = true
-const use_ports = false
+const use_ssl = false
+const use_ports = true
 
 const web_ip = "cybercrushlarpepone.online"
 const dev_ip = "127.0.0.1"
 const local_ip = "192.168.50.162"
-const current_ip = web_ip
+const current_ip = dev_ip
 
 var REQUEST_STATE_ERROR: String = tr("SERVER_NOT_FOUND")
 var RESPONSE_STATE_ERROR: String = tr("SERVER_RESPONSE_ERROR")
